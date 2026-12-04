@@ -23,6 +23,7 @@
 <script src="js/router.js" defer></script>
 <script src="js/config.js" defer></script>
 <script src="js/book.js" defer></script>
+<script src="js/printer.js" defer></script>
 <script src="js/manuscript-modal.js" defer></script>
 </head>
 <body>
@@ -52,6 +53,11 @@
         <svg aria-hidden="true" width="1460" height="800" viewBox="0 0 1460 800" shape-rendering="crispEdges">
           <defs><pattern id="peg" width="48" height="44" patternUnits="userSpaceOnUse"><rect x="8" y="6" width="6" height="16" fill="#9B9A88"/><rect x="32" y="28" width="6" height="16" fill="#9B9A88"/></pattern></defs>
               <rect x="-4000" y="-3000" width="9500" height="6800" fill="#3B4A45"/>
+              <!-- Tall screens only: ceiling, hanging lamp, baseboard and plank floor (outside the y 0..788 desk view) -->
+              <rect x="-4000" y="-4000" width="9500" height="3440" fill="#2C3632"/><rect x="-4000" y="-560" width="9500" height="14" fill="#4E5E57"/><rect x="-4000" y="-546" width="9500" height="6" fill="#000" opacity="0.2"/>
+              <rect x="820" y="-540" width="4" height="316" fill="#1E2224"/><rect x="800" y="-226" width="44" height="12" fill="#2B3035"/><rect x="772" y="-214" width="100" height="40" fill="#D2A63F"/><rect x="772" y="-214" width="100" height="5" fill="#E2BC5A"/><rect x="764" y="-176" width="116" height="8" fill="#A98331"/><rect x="804" y="-168" width="36" height="8" fill="#FFE9A8"/>
+              <rect x="-4000" y="1060" width="9500" height="24" fill="#2A3531"/><rect x="-4000" y="1060" width="9500" height="3" fill="#4E5E57"/>
+              <defs><pattern id="planks" x="20" y="1084" width="420" height="78" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="420" height="78" fill="#5A4636"/><rect x="0" y="0" width="420" height="2" fill="#47372A"/><rect x="0" y="0" width="2" height="26" fill="#47372A"/><rect x="0" y="26" width="420" height="2" fill="#47372A"/><rect x="140" y="26" width="2" height="26" fill="#47372A"/><rect x="0" y="52" width="420" height="2" fill="#47372A"/><rect x="280" y="52" width="2" height="26" fill="#47372A"/></pattern></defs><rect x="-4000" y="1084" width="9500" height="3000" fill="url(#planks)"/>
               <rect x="398" y="36" width="512" height="332" fill="#000" opacity="0.16"/><rect x="390" y="28" width="512" height="332" fill="#EDEBE4"/><rect x="390" y="28" width="512" height="3" fill="#FAF9F4"/><rect x="390" y="356" width="512" height="4" fill="#CFCCC2"/><rect x="390" y="32" width="512" height="324" fill="url(#peg)"/>
               <g transform="translate(-72 28)">
                 <rect x="622" y="102" width="30" height="236" fill="#000" opacity="0.13"/>
@@ -69,9 +75,9 @@
               </g>
               <rect x="120" y="760" width="1120" height="40" fill="#000" opacity="0.2"/>
               <rect x="100" y="490" width="1150" height="230" fill="#9B7650"/><rect x="100" y="490" width="1150" height="5" fill="#7E5D3E"/><rect x="100" y="560" width="1150" height="2" fill="#92704B"/><rect x="100" y="640" width="1150" height="2" fill="#92704B"/><rect x="100" y="714" width="1150" height="6" fill="#BB9468"/><rect x="100" y="720" width="1150" height="36" fill="#6E4F34"/><rect x="100" y="756" width="1150" height="4" fill="#3F2C1C"/>
-              <rect x="130" y="760" width="42" height="2400" fill="#5A402A"/><rect x="1178" y="760" width="42" height="2400" fill="#5A402A"/>
+              <rect x="120" y="1296" width="62" height="8" fill="#000" opacity="0.25"/><rect x="130" y="760" width="42" height="540" fill="#5A402A"/><rect x="127" y="1290" width="48" height="10" fill="#3F2C1C"/><rect x="1168" y="1296" width="62" height="8" fill="#000" opacity="0.25"/><rect x="1178" y="760" width="42" height="540" fill="#5A402A"/><rect x="1175" y="1290" width="48" height="10" fill="#3F2C1C"/>
               <g>
-                <rect x="1322" y="580" width="10" height="2580" fill="#2B2F31"/><rect x="1400" y="580" width="10" height="2580" fill="#2B2F31"/><rect x="1360" y="580" width="10" height="2580" fill="#1E2224"/><rect x="1306" y="572" width="118" height="10" fill="#3B4044"/>
+                <rect x="1352" y="1126" width="26" height="6" fill="#000" opacity="0.25"/><rect x="1360" y="580" width="10" height="550" fill="#1E2224"/><rect x="1358" y="1124" width="14" height="6" fill="#141719"/><rect x="1314" y="1166" width="26" height="6" fill="#000" opacity="0.25"/><rect x="1322" y="580" width="10" height="590" fill="#2B2F31"/><rect x="1320" y="1164" width="14" height="6" fill="#1A1D1F"/><rect x="1392" y="1166" width="26" height="6" fill="#000" opacity="0.25"/><rect x="1400" y="580" width="10" height="590" fill="#2B2F31"/><rect x="1398" y="1164" width="14" height="6" fill="#1A1D1F"/><rect x="1306" y="572" width="118" height="10" fill="#3B4044"/>
                 <rect x="1320" y="470" width="92" height="14" fill="#C96F45"/><rect x="1314" y="470" width="104" height="5" fill="#DD8A5E"/><rect x="1324" y="484" width="84" height="88" fill="#B55A34"/><rect x="1392" y="484" width="16" height="88" fill="#8E4426"/><rect x="1324" y="474" width="84" height="6" fill="#3B2A1E"/>
                 <rect x="1364" y="250" width="8" height="224" fill="#245433"/><rect x="1340" y="330" width="6" height="144" fill="#245433"/><rect x="1392" y="300" width="6" height="174" fill="#245433"/>
                 <rect x="1330" y="180" width="80" height="84" fill="#2F6B3F"/><rect x="1312" y="204" width="116" height="44" fill="#2F6B3F"/><rect x="1352" y="150" width="36" height="36" fill="#3F8A52"/><rect x="1340" y="196" width="24" height="24" fill="#3F8A52"/>
@@ -80,13 +86,8 @@
               </g>
               <rect x="1050" y="130" width="210" height="6" fill="#8A6645"/><rect x="1050" y="136" width="210" height="10" fill="#6E4F34"/><rect x="1050" y="146" width="210" height="6" fill="#000" opacity="0.2"/>
               <rect x="1150" y="48" width="24" height="88" fill="#2F6C8E"/><rect x="1168" y="48" width="6" height="88" fill="#245470"/><rect x="1174" y="62" width="28" height="74" fill="#D2A63F"/><rect x="1196" y="62" width="6" height="74" fill="#A98331"/>
-              <g fill="#000" opacity="0.12"><rect x="160" y="108" width="24" height="382"/><rect x="448" y="108" width="24" height="382"/><rect x="160" y="104" width="312" height="20"/><rect x="186" y="240" width="262" height="16"/></g>
-              <rect x="150" y="90" width="28" height="372" fill="#3B4247"/><rect x="172" y="90" width="6" height="372" fill="#2B3035"/><rect x="438" y="90" width="28" height="372" fill="#3B4247"/><rect x="460" y="90" width="6" height="372" fill="#2B3035"/><rect x="150" y="90" width="316" height="14" fill="#4C555C"/><rect x="150" y="104" width="316" height="10" fill="#343A3E"/>
-              <rect x="178" y="232" width="260" height="8" fill="#7A858E"/><rect x="178" y="240" width="260" height="8" fill="#68727B"/>
-              <rect x="284" y="210" width="52" height="10" fill="#F08543"/><rect x="284" y="220" width="52" height="58" fill="#E06F2B"/><rect x="304" y="278" width="10" height="20" fill="#D2A63F"/>
-              <rect x="130" y="456" width="360" height="24" fill="#2B3035"/><rect x="130" y="456" width="360" height="4" fill="#454D54"/><rect x="130" y="480" width="360" height="22" fill="#1E2225"/><rect x="134" y="502" width="360" height="6" fill="#000" opacity="0.2"/>
-              <rect x="190" y="440" width="230" height="16" fill="#D9D3C2"/><rect x="190" y="456" width="230" height="4" fill="#AFA892"/>
-              <rect x="266" y="420" width="80" height="10" fill="#F08543"/><rect x="266" y="430" width="80" height="16" fill="#E06F2B"/>
+              <!-- 3D printer: drawn and animated by js/printer.js -->
+              <g id="printer"></g>
               <rect x="672" y="252" width="320" height="228" fill="#000" opacity="0.12"/>
               <rect x="660" y="228" width="324" height="12" fill="#E2DCCB"/>
               <rect x="770" y="480" width="104" height="14" fill="#B7AF9C"/><rect x="744" y="494" width="156" height="8" fill="#CFC8B6"/><rect x="744" y="502" width="156" height="6" fill="#8E8775"/><rect x="748" y="508" width="156" height="4" fill="#000" opacity="0.22"/>
