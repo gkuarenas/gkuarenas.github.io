@@ -22,6 +22,7 @@
 <script src="js/phone.js" defer></script>
 <script src="js/router.js" defer></script>
 <script src="js/config.js" defer></script>
+<script src="js/book.js" defer></script>
 <script src="js/manuscript-modal.js" defer></script>
 </head>
 <body>
@@ -78,7 +79,7 @@
                 <rect x="1298" y="376" width="62" height="48" fill="#2F6B3F"/><rect x="1312" y="364" width="34" height="72" fill="#3F8A52"/><rect x="1386" y="360" width="60" height="50" fill="#245433"/>
               </g>
               <rect x="1050" y="130" width="210" height="6" fill="#8A6645"/><rect x="1050" y="136" width="210" height="10" fill="#6E4F34"/><rect x="1050" y="146" width="210" height="6" fill="#000" opacity="0.2"/>
-              <rect x="1074" y="62" width="52" height="74" fill="#E06F2B"/><rect x="1118" y="62" width="8" height="74" fill="#B8551E"/><rect x="1150" y="48" width="24" height="88" fill="#2F6C8E"/><rect x="1168" y="48" width="6" height="88" fill="#245470"/><rect x="1174" y="62" width="28" height="74" fill="#D2A63F"/><rect x="1196" y="62" width="6" height="74" fill="#A98331"/>
+              <rect x="1150" y="48" width="24" height="88" fill="#2F6C8E"/><rect x="1168" y="48" width="6" height="88" fill="#245470"/><rect x="1174" y="62" width="28" height="74" fill="#D2A63F"/><rect x="1196" y="62" width="6" height="74" fill="#A98331"/>
               <g fill="#000" opacity="0.12"><rect x="160" y="108" width="24" height="382"/><rect x="448" y="108" width="24" height="382"/><rect x="160" y="104" width="312" height="20"/><rect x="186" y="240" width="262" height="16"/></g>
               <rect x="150" y="90" width="28" height="372" fill="#3B4247"/><rect x="172" y="90" width="6" height="372" fill="#2B3035"/><rect x="438" y="90" width="28" height="372" fill="#3B4247"/><rect x="460" y="90" width="6" height="372" fill="#2B3035"/><rect x="150" y="90" width="316" height="14" fill="#4C555C"/><rect x="150" y="104" width="316" height="10" fill="#343A3E"/>
               <rect x="178" y="232" width="260" height="8" fill="#7A858E"/><rect x="178" y="240" width="260" height="8" fill="#68727B"/>
@@ -136,6 +137,10 @@
 
         <button type="button" id="pc-hit" class="glow" aria-label="Click the PC"></button>
         <div id="pc-label" aria-hidden="true">Click the PC</div>
+
+        <!-- Orange book on the shelf: currently reading. book.js fills the cover and text from CURRENT_BOOK in config.js. -->
+        <button type="button" id="book-hit" class="book-cover-wrap" aria-label="Currently reading"><img class="book-img" data-book-cover alt=""><span class="book-fallback" aria-hidden="true"></span></button>
+        <div id="book-card" aria-live="polite"><span class="bk-key">CURRENTLY READING</span><span class="bk-title"></span><span class="bk-authors"></span></div>
       </div>
     </div>
   </div>
@@ -179,6 +184,14 @@
   Add data-hash="none" to a template if it should not be a hash route.
   Helper classes (.rt-h1, .rt-grid-2, .rt-photo, ...) are in css/retro.css.
 -->
+
+<!-- Portrait phone "Reading" icon opens this. book.js fills it from CURRENT_BOOK in config.js. -->
+<template data-window="now-reading" data-title="Now Reading" data-hash="none">
+  <div class="rt-book">
+    <div class="book-cover-wrap"><img class="rt-book-img" data-book-cover alt=""><span class="book-fallback" aria-hidden="true"></span></div>
+    <div><p class="rt-book-key">CURRENTLY READING</p><h2 class="rt-h1 bk-title"></h2><p class="bk-authors"></p></div>
+  </div>
+</template>
 
 <template data-window="who-am-i" data-title="Who Am I">
   <div class="rt-profile">

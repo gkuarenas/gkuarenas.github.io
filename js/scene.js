@@ -17,6 +17,8 @@
   var MARGIN = 30;
   // Phone zoom: the 260x199 screen covers the whole viewport.
   var SCR = { cx: 822, cy: 357.5, w: 260, h: 199 };
+  // Book zoom (book.js): the pulled-out book (x 990..1098) and its card (x 1114..1284), y 22..186.
+  var BOOK = { cx: 1137, cy: 104, w: 330, h: 190 };
 
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
@@ -25,9 +27,12 @@
     var phone = R.phoneMQ.matches, T = phone ? SCR : MON;
     var k = phone ? Math.max(vw / SCR.w, vh / SCR.h) : Math.min((vw - 2 * MARGIN) / MON.w, (vh - 2 * MARGIN) / MON.h);
     var zoom = 'translate(' + (vw / 2 - T.cx * k) + 'px,' + (vh / 2 - T.cy * k) + 'px) scale(' + k + ')';
+    var kb = Math.min((vw - 2 * MARGIN) / BOOK.w, (vh - 2 * MARGIN) / BOOK.h);
+    var book = 'translate(' + (vw / 2 - BOOK.cx * kb) + 'px,' + (vh / 2 - BOOK.cy * kb) + 'px) scale(' + kb + ')';
     root.classList.add('no-anim'); // a resize must not play the 10-step zoom
     root.style.setProperty('--cam-rest', rest);
     root.style.setProperty('--cam-zoom', zoom);
+    root.style.setProperty('--cam-book', book);
     void cam.offsetWidth;
     root.classList.remove('no-anim');
   }
