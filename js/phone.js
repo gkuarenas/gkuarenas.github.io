@@ -9,7 +9,7 @@
   var desk = $('ph-desk'), menu = $('ph-menu'), menuBtn = $('ph-menu-btn'), panel = $('ph-win');
 
   // inDesk: phone desktop is up in landscape. off: monitor left off in the room. busy: an animation is playing.
-  var S = { landscape: false, inDesk: false, off: false, busy: false, hintDone: false };
+  var S = { landscape: false, inDesk: false, off: true, busy: false, hintDone: false };
   var timers = [];
 
   function later(fn, ms) { timers.push(setTimeout(fn, reduced.matches ? 0 : ms)); }
@@ -121,10 +121,12 @@
   // Crossing between PC and phone layouts: drop all phone state.
   R.phoneMQ.addEventListener('change', function () {
     stopAnim();
-    S.inDesk = false; S.off = false;
+    S.inDesk = false; S.off = true; // both layouts restart with the PC switched off
     quiet(function () {
-      root.classList.remove('zoomed', 'is-off', 'landscape', 'portrait', 'short');
-      screen.classList.remove('is-closed', 'is-line');
+      root.classList.remove('zoomed', 'landscape', 'portrait', 'short');
+      root.classList.add('is-off');
+      screen.classList.remove('is-line');
+      screen.classList.add('is-closed');
       monitor.inert = true;
     });
     setMenu(false);

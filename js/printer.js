@@ -107,7 +107,9 @@ var makePrinter = (function () {
     }
 
     // Pose: nozzle x, bed offset o (depth units), layer height h. The nozzle stays at depth .3.
+    var cur = {}; // last pose, read by the printer sound (sound.js)
     function setPose(h, nx, o) {
+      cur = { x: nx, o: o, h: h };
       var dy = 462 - h - DY * .3 - (hy + 55);
       head.setAttribute('transform', 'translate(' + (nx - 22) + ' 0)');
       gan.setAttribute('transform', 'translate(0 ' + dy + ')');
@@ -142,21 +144,23 @@ var makePrinter = (function () {
           if (!path) { resting = PAUSE; setPose(H + 8, 230, -0.2); } // done: lift and park the head
         }
       },
-      state: function () { return resting > 0 ? 'Done, resting' : Math.min(100, Math.round(h / H * 100)) + '% printed'; }
+      state: function () { return resting > 0 ? 'Done, resting' : Math.min(100, Math.round(h / H * 100)) + '% printed'; },
+      pose: function () { return cur; } // nozzle x and layer height h in scene units, bed offset o in depth units
     };
   };
 })();
 
-// Run it in the desk scene. It pauses while nobody can see it: zoomed into the PC or the book,
-// tab hidden, room hidden (portrait phones), or motion turned off in the visitor's settings.
+// Run it in the desk scene. It keeps printing while zoomed into the PC or the book, so its sound
+// carries on (muffled). It pauses when the tab is hidden, the room is hidden (portrait phones),
+// or motion is turned off in the visitor's settings. Each tick hands the new pose to sound.js.
 (function () {
-  var R = window.Retro, root = document.documentElement;
+  var R = window.Retro;
   var printer = makePrinter(document.getElementById('printer'));
   var stage = document.getElementById('stage');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   setInterval(function () {
-    if (reduced.matches || document.hidden || R.isZoomed() || root.classList.contains('reading')) return;
-    if (getComputedStyle(stage).display === 'none') return;
-    printer.tick(70);
+    var running = !reduced.matches && !document.hidden && getComputedStyle(stage).display !== 'none';
+    if (running) printer.tick(70);
+    if (R.sfx) R.sfx.printer(running ? printer.pose() : null);
   }, 70);
 })();

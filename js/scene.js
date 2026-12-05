@@ -48,6 +48,7 @@
     root.classList.add('zoomed');
     monitor.inert = false;
     if (instant) { void cam.offsetWidth; root.classList.remove('no-anim'); }
+    R.powerOnAfterZoom(instant);
   };
   R.back = function () {
     root.classList.remove('zoomed');
@@ -61,18 +62,18 @@
     if (e.key === 'Escape' && !e.defaultPrevented && !R.phoneMQ.matches && R.isZoomed()) R.back();
   });
 
-  // Power. Off: desktop closes to a line, then black. On: black, line, desktop opens.
+  // Power. Off: desktop closes to a line, then black. On: black, line, desktop opens. instant = no animation.
+  // The PC starts switched off; zooming in turns it on (R.zoom). Phones run their own copy in phone.js.
   var timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function set(cls, on) { screen.classList.toggle(cls, on); }
-  var on = true;
-  pwr.addEventListener('click', function () {
+  R.isOn = function () { return !root.classList.contains('is-off'); };
+  function setPower(on, instant) {
     timers.forEach(clearTimeout); timers = [];
-    on = !on;
     root.classList.toggle('is-off', !on);
     pwr.setAttribute('aria-pressed', String(on));
     document.getElementById('desktop').inert = !on;
-    if (reduced.matches) { set('is-closed', !on); set('is-line', false); return; }
+    if (instant || reduced.matches) { set('is-closed', !on); set('is-line', false); return; }
     if (!on) {
       set('is-line', true); set('is-closed', true);
       later(function () { set('is-line', false); }, 340);
@@ -81,5 +82,16 @@
       later(function () { set('is-closed', false); }, 460);
       later(function () { set('is-line', false); }, 780);
     }
-  });
+  }
+  pwr.addEventListener('click', function () { setPower(!R.isOn()); });
+  setPower(false, true);
+
+  // Zooming into a switched-off PC powers it on once the 1 s camera move lands (at once for deep links).
+  var bootTimer = null;
+  R.powerOnAfterZoom = function (instant) {
+    clearTimeout(bootTimer);
+    if (R.isOn()) return;
+    if (instant) { setPower(true, true); return; }
+    bootTimer = setTimeout(function () { if (R.isZoomed()) setPower(true); }, reduced.matches ? 0 : 1000);
+  };
 })();
